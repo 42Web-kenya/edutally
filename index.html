@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduTally - School Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'brand-dark': '#0f172a', // slate-900
+              'brand-dark-secondary': '#1e293b', // slate-800
+              'brand-light': '#f1f5f9', // slate-100
+              'brand-accent': '#38bdf8', // sky-400
+              'brand-accent-hover': '#0ea5e9', // sky-500
+              'brand-surface': '#ffffff', // white
+              'brand-border': '#cbd5e1', // slate-300
+              'brand-text-primary': '#1e293b', // slate-800
+              'brand-text-secondary': '#475569', // slate-600
+              'brand-placeholder': '#94a3b8', // slate-400
+            },
+            animation: {
+              'text-flicker': 'text-flicker 3s linear infinite alternate',
+              'fade-in': 'fadeIn 0.5s ease-in-out forwards',
+              'gradient-flow': 'gradient-flow 15s ease-in-out infinite',
+            },
+            keyframes: {
+              'text-flicker': {
+                'from': { 'text-shadow': '0 0 5px #fff, 0 0 10px #fff, 0 0 15px #38bdf8, 0 0 20px #38bdf8' },
+                'to': { 'text-shadow': '0 0 10px #fff, 0 0 15px #fff, 0 0 20px #0ea5e9, 0 0 25px #0ea5e9' },
+              },
+              'fadeIn': {
+                'from': { opacity: '0', transform: 'translateY(10px)' },
+                'to': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'gradient-flow': {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+
+      .animated-text span {
+        display: inline-block;
+        opacity: 0;
+        animation: fadeInOut 5s ease-in-out infinite, text-flicker 3s linear infinite alternate;
+      }
+      @keyframes fadeInOut {
+        0%, 100% { opacity: 0; }
+        20%, 80% { opacity: 1; }
+      }
+      @keyframes text-flicker {
+        from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #38bdf8, 0 0 20px #38bdf8; }
+        to { text-shadow: 0 0 10px #fff, 0 0 15px #fff, 0 0 20px #0ea5e9, 0 0 25px #0ea5e9; }
+      }
+
+      /* Fix for browser autofill styles overriding application styles (light theme) */
+      input:-webkit-autofill,
+      input:-webkit-autofill:hover,
+      input:-webkit-autofill:focus,
+      input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #ffffff inset !important; /* brand-surface */
+        -webkit-text-fill-color: #1e293b !important; /* brand-text-primary */
+      }
+      /* Dark theme autofill for login page */
+      body.login-page-active input:-webkit-autofill,
+      body.login-page-active input:-webkit-autofill:hover,
+      body.login-page-active input:-webkit-autofill:focus,
+      body.login-page-active input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 30px #1e293b inset !important; /* brand-dark-secondary */
+        -webkit-text-fill-color: #f1f5f9 !important; /* brand-light */
+      }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.7.1",
+    "jspdf": "https://esm.sh/jspdf@^3.0.1",
+    "recharts": "https://esm.sh/recharts@^3.1.0",
+    "jspdf-autotable": "https://esm.sh/jspdf-autotable@^5.0.2",
+    "@google/genai": "https://esm.sh/@google/genai@^1.12.0",
+    "html2canvas": "https://esm.sh/html2canvas@^1.4.1",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.44.4"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-Qs5ZHzv2.js"></script>
+</head>
+  <body class="bg-brand-light">
+    <div id="root"></div>
+  </body>
+</html>
